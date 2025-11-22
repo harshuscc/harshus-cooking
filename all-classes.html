@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Classes - Harshu's Cooking Classes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FDF8F3',
+                        primary: '#E2725B',
+                        textMain: '#3F2C2C',
+                        textMuted: '#6A5A5A',
+                        accent: '#FFFFFF',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-textMain font-sans antialiased flex flex-col min-h-screen">
+
+    <header class="relative w-full py-8 px-4 flex items-center justify-center bg-background z-50 border-b border-textMain/5">
+        <a href="index.html" class="text-3xl md:text-4xl font-serif font-bold text-textMain whitespace-nowrap hover:text-primary transition-colors">
+            Harshu's Cooking Classes
+        </a>
+        </header>
+
+    <main class="flex-grow">
+        
+        <section class="py-10 px-6 bg-accent">
+            <div class="max-w-7xl mx-auto">
+                <a href="index.html" class="inline-flex items-center text-textMuted hover:text-primary font-bold mb-6 transition-colors">
+                    ← Back to Home
+                </a>
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-serif font-bold text-textMain mb-4">Our Full Menu</h1>
+                    <p class="text-lg text-textMuted max-w-2xl mx-auto">
+                        Browse our complete collection of hands-on workshops. Click any class to view detailed recipes and pricing.
+                    </p>
+                    <div class="mt-8 max-w-lg mx-auto">
+                    <input type="text" id="class-search" placeholder="Search by class name, recipe, or ingredient..." 
+                           class="w-full p-3 border-2 border-textMuted/30 rounded-lg focus:outline-none focus:border-primary transition-colors text-base text-textMain"
+                           aria-label="Search Classes">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 max-w-7xl mx-auto" id="all-classes-section">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <a href="artisan-breads.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/E2725B/FFFFFF?text=Artisan+Breads" alt="Artisan Breads" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Artisan Breads</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Master the science of yeast. Learn to bake Focaccia, Whole Wheat Loaves, and Braided Breads.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="chinese-starters.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/3F2C2C/FFFFFF?text=Chinese+Starters" alt="Chinese Starters" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Chinese Starters</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Indo-Chinese favorites like Manchurian, Spring Rolls, and Chilli Paneer with homemade sauces.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="exotic-desserts.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/6A5A5A/FFFFFF?text=Exotic+Desserts" alt="Exotic Desserts" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Exotic Desserts</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Sweet treats to impress. Tiramisu, Cheesecakes (No-Bake), and Chocolate Mousse.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="punjabi-tadka.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/6A5A5A/FFFFFF?text=Punjabi+Sabzis" alt="Punjabi Sabzis" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Punjabi Sabzis</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Restaurant-style gravies. Butter Chicken (or Paneer), Dal Makhani, and Garlic Naan.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="south-indian.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/E2725B/FFFFFF?text=South+Indian" alt="South Indian" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">South Indian Breakfast</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Crispy Dosas, fluffy Idlis, and authentic Sambhar masala from scratch.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="italian-feast.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/3F2C2C/FFFFFF?text=Italian+Feast" alt="Italian Feast" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Italian Feast</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Fresh Pasta dough, Red & White Sauces, and Garlic Bread baking.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="mexican-fiesta.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/3F2C2C/FFFFFF?text=Mexican+Fiesta" alt="Mexican Fiesta" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Mexican Fiesta</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Tacos, Nachos with Cheese Sauce, and Spicy Salsa making.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="summer-mocktails.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/6A5A5A/FFFFFF?text=Summer+Mocktails" alt="Summer Mocktails" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Summer Mocktails</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Refreshing Mojitos, Blue Lagoons, and Iced Teas for the hot weather.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+                <a href="healthy-salads.html" class="block group bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col transform hover:-translate-y-1">
+                    <img src="https://placehold.co/600x400/E2725B/FFFFFF?text=Healthy+Salads" alt="Healthy Salads" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-2xl font-serif font-bold mb-2 transition-colors group-hover:text-primary">Healthy Salads</h3>
+                        <p class="text-textMuted text-sm mb-4 flex-grow">Protein-packed salads with homemade zero-preservative dressings.</p>
+                        <span class="text-primary font-bold hover:underline uppercase text-sm tracking-wide">View Details →</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-textMain text-white py-10 px-6 text-center border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <p class="font-serif font-bold text-2xl mb-4">Harshu's Cooking Classes</p>
+            <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm text-gray-300">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="all-classes.html" class="hover:text-primary transition-colors">Classes</a>
+                <a href="#" class="hover:text-primary transition-colors">Our Students</a>
+                <a href="#" class="hover:text-primary transition-colors">About Harshu</a>
+            </div>
+            <div class="border-t border-gray-700 pt-6">
+                <p class="text-xs text-gray-500">&copy; 2025 Harshu's Cooking Classes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="enquire-modal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="bg-white p-8 rounded-xl max-w-md w-full mx-4 relative shadow-2xl transform scale-95 transition-transform duration-300">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-textMain"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+            <h2 class="text-2xl font-serif font-bold text-textMain mb-2">Start Cooking!</h2>
+            <p class="text-textMuted text-sm mb-6">Fill out the form below and Harshu will get back to you shortly.</p>
+            <form class="space-y-4">
+                <div><label class="block text-sm font-bold text-textMain mb-1">Full Name</label><input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. Aditi Sharma"></div>
+                <div><label class="block text-sm font-bold text-textMain mb-1">Email Address</label><input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. aditi@example.com"></div>
+                <div><label class="block text-sm font-bold text-textMain mb-1">Phone Number</label><input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g. +91 98765 43210"></div>
+                <div><label class="block text-sm font-bold text-textMain mb-1">Message</label><textarea rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="I am interested in Artisan Breads..."></textarea></div>
+                <button type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
