@@ -10,13 +10,13 @@ export default function handler(request, response) {
     // This mimics the data structure described in Blueprint Source 53
     const mockDatabase = {
         "HCCA-12345": { 
-            name: "Rohan Patel", 
+            name: "AKSHATA DAPHAL", 
             class: "Maharashtrian Thali", 
             date: "2024-10-20" 
         },
         "HCCA-99887": { 
-            name: "Priya Sharma", 
-            class: "Artisan Breads", 
+            name: "MARUTI DAPHAL", 
+            class: "SAMOSA KACHORI", 
             date: "2024-11-15" 
         },
         "HCCA-55667": { 
@@ -37,4 +37,5 @@ export default function handler(request, response) {
         // Not Found! Return error message [Source 54]
         return response.status(404).json({ message: "Invalid code. Certificate not found." });
     }
+
 }
