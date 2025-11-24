@@ -25,7 +25,7 @@ export default function handler(request, response) {
             date: "2024-09-05" 
         },
          "HCCA-12346": { 
-            name: "Amit Verma", 
+            name: "Suraj Raju Rajput", 
             class: "FALOODA, SHAKES, ICE Creams, Tea, coffe", 
             date: "24-11-2025"
          }
@@ -44,4 +44,5 @@ export default function handler(request, response) {
     }
 
 }
+
 
