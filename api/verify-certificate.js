@@ -23,7 +23,12 @@ export default function handler(request, response) {
             name: "Amit Verma", 
             class: "Punjabi Tadka", 
             date: "2024-09-05" 
-        }
+        },
+         "HCCA-12346": { 
+            name: "Amit Verma", 
+            class: "FALOODA, SHAKES, ICE Creams, Tea, coffe", 
+            date: "24-11-2025"
+         }
     };
 
     // 3. Look up the code in our "database"
@@ -39,3 +44,4 @@ export default function handler(request, response) {
     }
 
 }
+
