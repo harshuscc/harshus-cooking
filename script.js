@@ -1,29 +1,62 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // --- Global Selectors ---
+
+    // ==========================================
+    // 1. Global Selectors (Enquiry Modal)
+    // ==========================================
     const modal = document.getElementById('enquire-modal');
     const openModalBtns = document.querySelectorAll('.open-modal-btn');
     const closeModalBtn = document.getElementById('close-modal-btn');
     const modalContentContainer = document.getElementById('modal-content-container');
     
-    // Form Selectors
     const form = document.getElementById('enquire-form');
     const formStatus = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
     const formWrapper = document.getElementById('form-wrapper');
 
-    // --- Modal Logic ---
+    // ==========================================
+    // 2. Welcome Pop-up Logic (First-Time Visitors)
+    // ==========================================
+    const welcomePopup = document.getElementById('welcome-popup');
+    const closeWelcomeBtn = document.getElementById('close-welcome-btn');
+    const popupContent = document.getElementById('welcome-popup-content');
+
+    // Safety check: Only run this if the popup exists on the current HTML page
+    if (welcomePopup && popupContent) {
+        const hasVisited = localStorage.getItem('harshus_first_visit');
+
+        if (!hasVisited) {
+            welcomePopup.classList.remove('hidden');
+            setTimeout(() => {
+                welcomePopup.classList.remove('opacity-0');
+                popupContent.classList.remove('scale-95');
+                popupContent.classList.add('scale-100');
+            }, 100);
+            localStorage.setItem('harshus_first_visit', 'true');
+        }
+
+        if (closeWelcomeBtn) {
+            closeWelcomeBtn.addEventListener('click', () => {
+                welcomePopup.classList.add('opacity-0');
+                popupContent.classList.remove('scale-100');
+                popupContent.classList.add('scale-95');
+                setTimeout(() => {
+                    welcomePopup.classList.add('hidden');
+                }, 300);
+            });
+        }
+    }
+
+    // ==========================================
+    // 3. Enquiry Modal Logic
+    // ==========================================
     function resetModal() {
-        // 1. Ensure the success message wrapper is removed if it exists
         const successMessage = document.getElementById('success-message-wrapper');
         if (successMessage) successMessage.remove(); 
 
-        // 2. Reset form and wrapper visibility (re-shows form content)
         if (form) form.reset();
         if (formStatus) formStatus.textContent = '';
         if (formWrapper) formWrapper.style.display = 'block'; 
         
-        // FIX FOR STUCK BUTTON: Ensure button is always enabled and text is correct on reset
         if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Send Enquiry';
@@ -31,18 +64,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function openModal() {
-        resetModal(); // Always reset first
-        
-        modal.classList.remove('hidden');
-        setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
+        resetModal(); 
+        if (modal) {
+            modal.classList.remove('hidden');
+            setTimeout(() => { modal.classList.remove('opacity-0'); }, 10);
+        }
     }
 
     function closeModal() {
-        modal.classList.add('opacity-0');
-        setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        if (modal) {
+            modal.classList.add('opacity-0');
+            setTimeout(() => { modal.classList.add('hidden'); }, 300);
+        }
     }
 
-    // --- Event Listeners (Attached Once) ---
     openModalBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -50,17 +85,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Listener attached globally to the persistent 'X' button
     if (closeModalBtn) {
         closeModalBtn.addEventListener('click', closeModal);
     }
+    
     if (modal) {
         modal.addEventListener('click', (e) => {
             if (e.target === modal) { closeModal(); }
         });
     }
 
-    // --- Form Submission Handler ---
+    // ==========================================
+    // 4. Form Submission Handler
+    // ==========================================
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -82,31 +119,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await response.json();
 
                 if (response.ok && data.success) {
-                    // SUCCESS: HIDE FORM, SHOW THANK YOU MESSAGE
                     if (modalContentContainer) {
-                        formWrapper.style.display = 'none'; // Hide the form fields
+                        formWrapper.style.display = 'none'; 
                         
-                        // Create and inject the success message wrapper (No large Close button)
                         const successMessageHTML = `
                           <div id="success-message-wrapper"
                          class="mx-auto text-center p-6 bg-white rounded-lg shadow-md max-w-sm">
-
                           <h2 class="text-2xl font-serif font-bold text-primary mb-2">
                           🎉 Enquiry Sent!
                          </h2>
-
                           <p class="text-textMuted text-base leading-relaxed">
                            Thank you! Harshu will reach out to you shortly.
                          </p>
-
                         </div>
-
                         `;
-                        // Insert the success message below the form
                         modalContentContainer.insertAdjacentHTML('beforeend', successMessageHTML);
                     }
                 } else {
-                    // ERROR: Display error message
                     formStatus.textContent = data.message || 'Submission failed. Please try again.';
                     formStatus.className = 'text-red-600 text-center text-sm mt-3';
                 }
@@ -114,7 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 formStatus.textContent = 'Network error. Deploy site to Vercel to fully test form.';
                 formStatus.className = 'mt-4 text-sm text-orange-600 font-medium text-center';
             } finally {
-                // This runs regardless of success/failure
                 if(formWrapper.style.display !== 'none') { 
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'Send Enquiry';
@@ -123,8 +151,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
-    // --- Certificate Verification (Real API) ---
+    // ==========================================
+    // 5. Certificate Verification (Real API)
+    // ==========================================
     const verifyBtn = document.getElementById('verify-btn');
     const verifyInput = document.getElementById('certificate-input');
     const verifyResult = document.getElementById('verification-result');
@@ -167,28 +196,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 5. Client-Side Search Logic (for all-classes.html)
+    // 6. Client-Side Search Logic (for all-classes.html)
     // ==========================================
     const searchInput = document.getElementById('class-search');
-    const classCards = document.querySelectorAll('#all-classes-section a'); // Select all class card links within the grid
+    const classCards = document.querySelectorAll('#all-classes-section a');
 
     if (searchInput && classCards.length > 0) {
         searchInput.addEventListener('keyup', (e) => {
             const searchTerm = e.target.value.toLowerCase().trim();
 
             classCards.forEach(card => {
-                // Get the entire text content of the card (title, description, link text)
                 const cardText = card.textContent.toLowerCase();
-
-                // Check if the search term exists anywhere in the card's content
                 if (cardText.includes(searchTerm)) {
-                    card.style.display = 'flex'; // Show the card (using flex because our cards are flex containers)
+                    card.style.display = 'flex';
                 } else {
-                    card.style.display = 'none'; // Hide the card
+                    card.style.display = 'none';
                 }
             });
         });
     }
-
 
 });
