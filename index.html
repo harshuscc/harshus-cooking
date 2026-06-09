@@ -435,6 +435,76 @@
     </footer>
 
 
+<div id="welcome-popup" class="fixed inset-0 bg-black/60 z-[70] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div id="welcome-popup-content" class="bg-white p-2 rounded-xl max-w-md w-full mx-4 relative shadow-2xl transform scale-95 transition-transform duration-300">
+            
+            <button id="close-welcome-btn" class="absolute top-4 right-4 text-gray-800 hover:text-primary bg-white rounded-full p-1.5 shadow-md z-10 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <div class="overflow-hidden rounded-lg">
+                <img src="images/popup-offer.png" alt="Welcome to Harshu's" class="w-full h-auto object-cover">
+            </div>
+            
+            <div class="text-center p-4">
+                <h3 class="text-2xl font-serif font-bold text-textMain mb-2">Welcome to Harshu's!</h3>
+                <p class="text-textMuted text-sm">Join us today and discover the joy of authentic cooking.</p>
+            </div>
+
+        </div>
+    </div>
+
+     <div id="enquire-modal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+    <div id="modal-content-container" class="bg-white p-8 rounded-xl max-w-md w-full mx-4 relative shadow-2xl transform scale-95 transition-transform duration-300">
+        
+        <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-textMain">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        
+        <div id="form-wrapper">
+            <h2 class="text-2xl font-serif font-bold text-textMain mb-2">Start Cooking!</h2>
+            <p class="text-textMuted text-sm mb-6">Fill out the form below and Harshu will get back to you shortly.</p>
+            
+            <form id="enquire-form" class="space-y-4">
+                <input type="hidden" name="access_key" value="fcb4f6b4-5518-40d5-85af-0e9713358005">
+                <input type="hidden" name="subject" value="New Class Enquiry from Harshu's Website">
+                
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Full Name</label>
+                    <input type="text" name="Name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Email Address</label>
+                    <input type="email" name="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Phone Number</label>
+                    <input type="tel" name="Phone" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Message / Class Interest</label>
+                    <textarea rows="3" name="Message" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder=""></textarea>
+                </div>
+                <button id="submit-btn" type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">
+                    Send Enquiry
+                </button>
+                <p id="form-status" class="text-center text-sm mt-3"></p>
+            </form>
+        </div>
+    </div>
+</div>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
+    
+
+
    <!-- Enquire Now Modal -->
   <div id="enquire-modal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
     <div id="modal-content-container" class="bg-white p-8 rounded-xl max-w-md w-full mx-4 relative shadow-2xl transform scale-95 transition-transform duration-300">
