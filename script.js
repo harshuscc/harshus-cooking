@@ -13,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const submitBtn = document.getElementById('submit-btn');
     const formWrapper = document.getElementById('form-wrapper');
 
- // ==========================================
-    // 2. Welcome Pop-up Logic (Every Reload)
+    // ==========================================
+    // 2. Welcome Pop-up Logic (First-Time Visitors)
     // ==========================================
     const welcomePopup = document.getElementById('welcome-popup');
     const closeWelcomeBtn = document.getElementById('close-welcome-btn');
@@ -22,16 +22,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Safety check: Only run this if the popup exists on the current HTML page
     if (welcomePopup && popupContent) {
-        
-        // Show the pop-up immediately (No localStorage memory check!)
-        welcomePopup.classList.remove('hidden');
-        setTimeout(() => {
-            welcomePopup.classList.remove('opacity-0');
-            popupContent.classList.remove('scale-95');
-            popupContent.classList.add('scale-100');
-        }, 100);
+        const hasVisited = localStorage.getItem('harshus_first_visit');
 
-        // Close button logic
+        if (!hasVisited) {
+            welcomePopup.classList.remove('hidden');
+            setTimeout(() => {
+                welcomePopup.classList.remove('opacity-0');
+                popupContent.classList.remove('scale-95');
+                popupContent.classList.add('scale-100');
+            }, 100);
+            localStorage.setItem('harshus_first_visit', 'true');
+        }
+
         if (closeWelcomeBtn) {
             closeWelcomeBtn.addEventListener('click', () => {
                 welcomePopup.classList.add('opacity-0');
