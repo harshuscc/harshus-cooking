@@ -1,542 +1,484 @@
-
-
-
-
-
-
-
-
-Pasted text(7).txt
-Document
-So this is the code for my website and I want to add a pop up h*** pop up will basically whenever a user visits my website for the first time he should be like there should be a image for pop in it and there should be cross button to like to remove that pop up so can we do that can you just give me the changes that I need to do when this doct type HTML code or is there any other code from my side
-
-Yes, you can do this very easily with pure HTML + JavaScript. Looking at your code, add three things:
-
-1. Add this popup HTML
-Paste it just before:
-
-<script src="script.js"></script>
-<!-- Welcome Popup -->
-<div id="welcome-popup" class="fixed inset-0 bg-black/60 z-[100] hidden items-center justify-center">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshu's Cooking Classes - Authentic & Hands-On Culinary Workshops</title>
     
-    <div class="relative bg-white rounded-xl overflow-hidden max-w-md w-[90%] shadow-2xl">
-        
-        <!-- Close Button -->
-        <button id="close-popup"
-            class="absolute top-3 right-3 bg-white rounded-full w-8 h-8 flex items-center justify-center text-xl font-bold shadow">
-            ×
-        </button>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
 
-        <!-- Popup Image -->
-        <img src="images/popup-banner.jpg"
-             alt="Special Offer"
-             class="w-full h-auto">
-
-    </div>
-
-</div>
-2. Add this JavaScript
-Either put it inside your script.js file or add it before </body>.
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const popup = document.getElementById("welcome-popup");
-    const closeBtn = document.getElementById("close-popup");
-
-    // Show popup only on first visit
-    if (!localStorage.getItem("popupShown")) {
-        popup.classList.remove("hidden");
-        popup.classList.add("flex");
-
-        localStorage.setItem("popupShown", "true");
-    }
-
-    // Close popup
-    closeBtn.addEventListener("click", () => {
-        popup.classList.add("hidden");
-    });
-
-});
-3. Add your image
-Create:
-
-images/popup-banner.jpg
-and put your promotional image there.
-
-How it works
-User visits website for the first time → popup appears.
-
-User clicks ❌ → popup closes.
-
-localStorage remembers that popup was already shown.
-
-User refreshes or comes back later → popup will NOT show again.
-
-If you want it to show once every day, once every week, or on every visit until they close it, I can give you that version too.
-
-Source code reviewed from your uploaded HTML file. 
-
-
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
-
-<script src="https://cdn.tailwindcss.com"></script>
-
-<script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    background: '#FDF8F3', // Cream
-                    primary: '#E2725B',    // Terracotta
-                    textMain: '#3F2C2C',   // Deep Brown
-                    textMuted: '#6A5A5A',  // Muted Brown
-                    accent: '#FFFFFF',     // White
-                },
-                fontFamily: {
-                    sans: ['Inter', 'sans-serif'],
-                    serif: ['Playfair Display', 'serif'],
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FDF8F3', // Cream
+                        primary: '#E2725B',    // Terracotta
+                        textMain: '#3F2C2C',   // Deep Brown
+                        textMuted: '#6A5A5A',  // Muted Brown
+                        accent: '#FFFFFF',     // White
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
                 }
             }
         }
-    }
-</script>
+    </script>
 
-<style type="text/tailwindcss">
-    @layer utilities {
-        .font-playfair {
-            font-family: 'Playfair Display', serif;
-        }
-        
-        /* Fade In Animation */
-        .animate-fade-in {
-            animation: fadeIn 1.5s ease-out forwards;
-            opacity: 0; /* Start invisible */
-            transform: translateY(20px); /* Start slightly lower */
-        }
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .font-playfair {
+                font-family: 'Playfair Display', serif;
+            }
+            
+            /* Fade In Animation */
+            .animate-fade-in {
+                animation: fadeIn 1.5s ease-out forwards;
+                opacity: 0; /* Start invisible */
+                transform: translateY(20px); /* Start slightly lower */
+            }
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            @keyframes fadeIn {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Marquee Animation for Infinite Scroll */
+            @keyframes marquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); } /* Move half way */
+            }
+            
+            .animate-marquee {
+                animation: marquee 30s linear infinite;
+            }
+            
+            /* Pause animation on hover for better UX */
+            .hover\:pause:hover {
+                animation-play-state: paused;
             }
         }
+    </style>
+</head>
+<body class="bg-background text-textMain font-sans antialiased flex flex-col min-h-screen">
 
-        /* Marquee Animation for Infinite Scroll */
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); } /* Move half way */
-        }
-        
-        .animate-marquee {
-            animation: marquee 30s linear infinite;
-        }
-        
-        /* Pause animation on hover for better UX */
-        .hover\:pause:hover {
-            animation-play-state: paused;
-        }
-    }
-</style>
-<header class="relative w-full py-8 px-4 flex items-center justify-center bg-background z-50">
-    <a href="index.html" class="text-3xl md:text-4xl font-serif font-bold text-textMain whitespace-nowrap hover:text-primary transition-colors">
-        Harshu's Cooking Classes
-    </a>
-</header>
+    <header class="relative w-full py-8 px-4 flex items-center justify-center bg-background z-50">
+        <a href="index.html" class="text-3xl md:text-4xl font-serif font-bold text-textMain whitespace-nowrap hover:text-primary transition-colors">
+            Harshu's Cooking Classes
+        </a>
+    </header>
 
-<main>
-    <section class="w-full min-h-[80vh] flex flex-col items-center justify-center px-6 text-center bg-background animate-fade-in">
-        
-        <h1 class="text-5xl md:text-7xl font-serif font-bold text-textMain mb-6 leading-tight">
-            Bring Restaurant Style Flavours<br>
-            <span class="text-primary">Right to Your Kitchen!</spam>
-        </h1>
-        
-        <p class="text-lg md:text-xl text-textMuted max-w-2xl mb-10 leading-relaxed">
-           Join Harshu’s Cooking Classes for 100% hands on learning. Master real recipes, the authentic way from everyday meals to restaurant style Dishes
-        </p>
-        
-        <div class="flex flex-col sm:flex-row gap-4">
-            <button class="open-modal-btn px-8 py-4 bg-primary text-white font-semibold rounded-lg shadow-lg hover:bg-opacity-90 transition-all transform hover:-translate-y-1">
-                Enquire Now
-            </button>
+    <main>
+        <section class="w-full min-h-[80vh] flex flex-col items-center justify-center px-6 text-center bg-background animate-fade-in">
             
-            <a href="#classes" class="px-8 py-4 border-2 border-textMain text-textMain font-semibold rounded-lg hover:bg-textMain hover:text-white transition-colors">
-                Explore Our Classes
-            </a>
-        </div>
-
-    </section>
-
-    <section class="w-full py-20 px-6 bg-accent">
-<div class="max-w-6xl mx-auto">
-    <h2 class="text-3xl md:text-5xl font-serif font-bold text-center text-textMain mb-16">
-        Why Choose Harshu's Cooking classes ?
-    </h2>
-
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-y-12 gap-x-8 text-center">
-        
-        <div class="flex flex-col items-center">
-            <img src="images/icon-authentic.png" alt="Authentic Recipes" class="w-16 h-16 mb-4 text-primary">
-            <h3 class="text-xl font-bold mb-2">Authentic Recipes</h3>
-            <p class="text-textMuted text-sm leading-relaxed max-w-xs">
-                Learn traditional recipes made the real way with genuine flavours and time tested methods.
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-textMain mb-6 leading-tight">
+                Bring Restaurant Style Flavours<br>
+                <span class="text-primary">Right to Your Kitchen!</spam>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-textMuted max-w-2xl mb-10 leading-relaxed">
+               Join Harshu’s Cooking Classes for 100% hands on learning. Master real recipes, the authentic way from everyday meals to restaurant style Dishes
             </p>
-        </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button class="open-modal-btn px-8 py-4 bg-primary text-white font-semibold rounded-lg shadow-lg hover:bg-opacity-90 transition-all transform hover:-translate-y-1">
+                    Enquire Now
+                </button>
+                
+                <a href="#classes" class="px-8 py-4 border-2 border-textMain text-textMain font-semibold rounded-lg hover:bg-textMain hover:text-white transition-colors">
+                    Explore Our Classes
+                </a>
+            </div>
 
-        <div class="flex flex-col items-center">
-            <img src="images/icon-hands-on.png" alt="Hands On" class="w-16 h-16 mb-4 text-primary">
-            <h3 class="text-xl font-bold mb-2">100% Hands On</h3>
-            <p class="text-textMuted text-sm leading-relaxed max-w-xs">
-                Learn by doing every part chopping mixing cooking and serving.
-            </p>
-        </div>
+        </section>
 
-        <div class="flex flex-col items-center">
-            <img src="images/icon-notes.png" alt="Detailed Notes" class="w-16 h-16 mb-4 text-primary">
-            <h3 class="text-xl font-bold mb-2">Detailed Recipe Notes</h3>
-            <p class="text-textMuted text-sm leading-relaxed max-w-xs">
-                Take home clear, printed recipe notes so you can recreate every dish confidently.
-            </p>
-        </div>
-        
-        <div class="flex flex-col items-center">
-            <img src="images/icon-attention.png" alt="Personal Attention" class="w-16 h-16 mb-4 text-primary">
-            <h3 class="text-xl font-bold mb-2">Personal Attention</h3>
-            <p class="text-textMuted text-sm leading-relaxed max-w-xs">
-                dedicated guidance throughout the class so you learn with full clarity and confidence.
-            </p>
-        </div>
+        <section class="w-full py-20 px-6 bg-accent">
+    <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-serif font-bold text-center text-textMain mb-16">
+            Why Choose Harshu's Cooking classes ?
+        </h2>
 
-        <div class="flex flex-col items-center">
-            <img src="images/icon-techniques.png" alt="Real Techniques" class="w-16 h-16 mb-4 text-primary">
-            <h3 class="text-xl font-bold mb-2">Real Kitchen Techniques</h3>
-            <p class="text-textMuted text-sm leading-relaxed max-w-xs">
-                Master practical skills like knife handling, timing, seasoning, and plating.
-            </p>
-        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-y-12 gap-x-8 text-center">
+            
+            <div class="flex flex-col items-center">
+                <img src="images/icon-authentic.png" alt="Authentic Recipes" class="w-16 h-16 mb-4 text-primary">
+                <h3 class="text-xl font-bold mb-2">Authentic Recipes</h3>
+                <p class="text-textMuted text-sm leading-relaxed max-w-xs">
+                    Learn traditional recipes made the real way with genuine flavours and time tested methods.
+                </p>
+            </div>
 
-        <div class="flex flex-col items-center">
-            <img src="images/icon-flexible.png" alt="Flexible Scheduling" class="w-16 h-16 mb-4 text-primary">
-            <h3 class="text-xl font-bold mb-2">Flexible Scheduling</h3>
-            <p class="text-textMuted text-sm leading-relaxed max-w-xs">
-            Multiple time slots available so your learning fits smoothly into your day without any hassle.
-            </p>
-        </div>
+            <div class="flex flex-col items-center">
+                <img src="images/icon-hands-on.png" alt="Hands On" class="w-16 h-16 mb-4 text-primary">
+                <h3 class="text-xl font-bold mb-2">100% Hands On</h3>
+                <p class="text-textMuted text-sm leading-relaxed max-w-xs">
+                    Learn by doing every part chopping mixing cooking and serving.
+                </p>
+            </div>
 
+            <div class="flex flex-col items-center">
+                <img src="images/icon-notes.png" alt="Detailed Notes" class="w-16 h-16 mb-4 text-primary">
+                <h3 class="text-xl font-bold mb-2">Detailed Recipe Notes</h3>
+                <p class="text-textMuted text-sm leading-relaxed max-w-xs">
+                    Take home clear, printed recipe notes so you can recreate every dish confidently.
+                </p>
+            </div>
+            
+            <div class="flex flex-col items-center">
+                <img src="images/icon-attention.png" alt="Personal Attention" class="w-16 h-16 mb-4 text-primary">
+                <h3 class="text-xl font-bold mb-2">Personal Attention</h3>
+                <p class="text-textMuted text-sm leading-relaxed max-w-xs">
+                    dedicated guidance throughout the class so you learn with full clarity and confidence.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <img src="images/icon-techniques.png" alt="Real Techniques" class="w-16 h-16 mb-4 text-primary">
+                <h3 class="text-xl font-bold mb-2">Real Kitchen Techniques</h3>
+                <p class="text-textMuted text-sm leading-relaxed max-w-xs">
+                    Master practical skills like knife handling, timing, seasoning, and plating.
+                </p>
+            </div>
+
+            <div class="flex flex-col items-center">
+                <img src="images/icon-flexible.png" alt="Flexible Scheduling" class="w-16 h-16 mb-4 text-primary">
+                <h3 class="text-xl font-bold mb-2">Flexible Scheduling</h3>
+                <p class="text-textMuted text-sm leading-relaxed max-w-xs">
+                Multiple time slots available so your learning fits smoothly into your day without any hassle.
+                </p>
+            </div>
+
+        </div>
     </div>
-</div>
-    <section id="classes" class="w-full py-20 px-6 bg-background">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-5xl font-serif font-bold text-center text-textMain mb-16">
-                Our Culinary Experiences
-            </h2>
+</section>
 
-            <div class="flex flex-col gap-20">
-                
-                <div class="flex flex-col md:flex-row items-center gap-10">
-                    <div class="w-full md:w-1/2">
-                        <a href="maharashtra.html" class="block overflow-hidden rounded-lg shadow-xl">
-                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763488949/manjunath-kammar-VsxlY3Z-Hpw-unsplash_vhruz5.jpg" alt="Maharashtrian Cuisine" class="w-full h-auto hover:scale-105 transition-transform duration-300">
-                        </a>
+
+        <section id="classes" class="w-full py-20 px-6 bg-background">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-center text-textMain mb-16">
+                    Our Culinary Experiences
+                </h2>
+
+                <div class="flex flex-col gap-20">
+                    
+                    <div class="flex flex-col md:flex-row items-center gap-10">
+                        <div class="w-full md:w-1/2">
+                            <a href="maharashtra.html" class="block overflow-hidden rounded-lg shadow-xl">
+                                <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763488949/manjunath-kammar-VsxlY3Z-Hpw-unsplash_vhruz5.jpg" alt="Maharashtrian Cuisine" class="w-full h-auto hover:scale-105 transition-transform duration-300">
+                            </a>
+                        </div>
+                        <div class="w-full md:w-1/2 text-center md:text-left">
+                            <h3 class="text-2xl md:text-4xl font-serif font-bold text-textMain mb-4">Maharashtrian Thali</h3>
+                            <p class="text-textMuted text-lg mb-6 leading-relaxed">
+                               Learn the everyday meals Maharashtrian families actually eat soft chapatis, simple dal, comforting varan bhaat, flavorful bhajis, and homestyle sabzis that are part of a real daily thali !
+                            </p>
+                            <a href="maharashtra.html" class="text-primary font-bold text-lg hover:underline inline-block">View Class Details →</a>
+                        </div>
                     </div>
-                    <div class="w-full md:w-1/2 text-center md:text-left">
-                        <h3 class="text-2xl md:text-4xl font-serif font-bold text-textMain mb-4">Maharashtrian Thali</h3>
-                        <p class="text-textMuted text-lg mb-6 leading-relaxed">
-                           Learn the everyday meals Maharashtrian families actually eat soft chapatis, simple dal, comforting varan bhaat, flavorful bhajis, and homestyle sabzis that are part of a real daily thali !
-                        </p>
-                        <a href="maharashtra.html" class="text-primary font-bold text-lg hover:underline inline-block">View Class Details →</a>
+
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-10">
+                        <div class="w-full md:w-1/2">
+                            <a href="class-detail.html" class="block overflow-hidden rounded-lg shadow-xl">
+                                <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763671725/vibrant-colors-spices-row-generated-by-ai_iunfxk.jpg">
+                            </a>
+                        </div>
+                        <div class="w-full md:w-1/2 text-center md:text-left">
+                            <h3 class="text-2xl md:text-4xl font-serif font-bold text-textMain mb-4">Spices </h3>
+                            <p class="text-textMuted text-lg mb-6 leading-relaxed">
+                               Learn the everyday masalas that give Indian food its real flavours haldi, red chilli, garam masala, and simple homemade blends. You will not only learn how to make your own masalas from scratch, but also how to use them the right way to add aroma, depth, and perfect taste to daily sabzis, dals, and curries.
+                            </p>
+                            <a href="spices.html" class="text-primary font-bold text-lg hover:underline inline-block">View Class Details →</a>
+                        </div>
                     </div>
+
+                    <div class="flex flex-col md:flex-row items-center gap-10">
+                        <div class="w-full md:w-1/2">
+                            <a href="class-detail.html" class="block overflow-hidden rounded-lg shadow-xl">
+                                <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763709214/aneta-voborilova-RQYAbzjCK6k-unsplash_wtmsb1.jpg">
+                            </a>
+                        </div>
+                        <div class="w-full md:w-1/2 text-center md:text-left">
+                            <h3 class="text-2xl md:text-4xl font-serif font-bold text-textMain mb-4"> BAKING </h3>
+                            <p class="text-textMuted text-lg mb-6 leading-relaxed">
+                                Learn to bake soft, fluffy cakes, fresh homemade breads, light and buttery cookies, and simple pastries with easy, beginner friendly steps that anyone can follow.
+                            </p>
+                            <a href="baking.html" class="text-primary font-bold text-lg hover:underline inline-block">View Class Details →</a>
+                        </div>
+                    </div>
+
                 </div>
-
-                <div class="flex flex-col md:flex-row-reverse items-center gap-10">
-                    <div class="w-full md:w-1/2">
-                        <a href="class-detail.html" class="block overflow-hidden rounded-lg shadow-xl">
-                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763671725/vibrant-colors-spices-row-generated-by-ai_iunfxk.jpg">
-                        </a>
-                    </div>
-                    <div class="w-full md:w-1/2 text-center md:text-left">
-                        <h3 class="text-2xl md:text-4xl font-serif font-bold text-textMain mb-4">Spices </h3>
-                        <p class="text-textMuted text-lg mb-6 leading-relaxed">
-                           Learn the everyday masalas that give Indian food its real flavours haldi, red chilli, garam masala, and simple homemade blends. You will not only learn how to make your own masalas from scratch, but also how to use them the right way to add aroma, depth, and perfect taste to daily sabzis, dals, and curries.
-                        </p>
-                        <a href="spices.html" class="text-primary font-bold text-lg hover:underline inline-block">View Class Details →</a>
-                    </div>
-                </div>
-
-                <div class="flex flex-col md:flex-row items-center gap-10">
-                    <div class="w-full md:w-1/2">
-                        <a href="class-detail.html" class="block overflow-hidden rounded-lg shadow-xl">
-                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763709214/aneta-voborilova-RQYAbzjCK6k-unsplash_wtmsb1.jpg">
-                        </a>
-                    </div>
-                    <div class="w-full md:w-1/2 text-center md:text-left">
-                        <h3 class="text-2xl md:text-4xl font-serif font-bold text-textMain mb-4"> BAKING </h3>
-                        <p class="text-textMuted text-lg mb-6 leading-relaxed">
-                            Learn to bake soft, fluffy cakes, fresh homemade breads, light and buttery cookies, and simple pastries with easy, beginner friendly steps that anyone can follow.
-                        </p>
-                        <a href="baking.html" class="text-primary font-bold text-lg hover:underline inline-block">View Class Details →</a>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="w-full py-20 px-6 bg-accent">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-textMain mb-12">
-                Explore Our Full Menu of Classes
-            </h2>
+        <section class="w-full py-20 px-6 bg-accent">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-textMain mb-12">
+                    Explore Our Full Menu of Classes
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    
+                    <a href="puranpoli.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763789151/1763789070889_p7a7cm.png" alt="Puran Poli" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Puran Poli</h3>
+                    </a>
+
+                    <a href="modak.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763800300/Picsart_25-11-22_14-00-40-369_eeafar.jpg" alt="MODAK" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">MODAK</h3>
+                    </a>
+
+                    <a href="basundi.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763791878/Picsart_25-11-22_11-40-12-240_zuqkwf.png" alt="Exotic Desserts" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Basundi</h3>
+                    </a>
+
+                    <a href="desi-chinese.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763802936/ChatGPT_Image_Nov_22_2025_02_42_21_PM_zhre7n.png" alt="Punjabi Sabzis" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Desi Chinese</h3>
+                    </a>
+
+                    <a href="mocktails.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763807741/Picsart_25-11-22_16-04-17-076_gh85ye.png" alt="South Indian" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">MOCKTAILS</h3>
+                    </a>
+
+                    <a href="pastas.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763808892/ChatGPT_Image_Nov_22_2025_04_23_55_PM_saolcf.png" alt="Italian Feast" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">PASTA'S</h3>
+                    </a>
+
+                    <a href="biryani.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763810989/Picsart_25-11-22_16-50-02-991_imtcyo.jpg" alt="Mexican Fiesta" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">BIRYANI</h3>
+                    </a>
+
+                    <a href="south.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763810992/Picsart_25-11-22_16-56-57-389_w6cjpr.png" alt="Summer Mocktails" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">SOUTH INDIAN FOOD</h3>
+                    </a>
+
+                    <a href="salads.html" class="group block">
+                        <div class="overflow-hidden rounded-lg shadow-lg mb-4">
+                            <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763812630/Picsart_25-11-22_17-25-28-375_timdio.jpg" alt="Healthy Salads" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Healthy Salads</h3>
+                    </a>
+
+                </div>
+
+                <div class="flex justify-center">
+                    <a href="all-classes.html" class="inline-block px-8 py-4 border-2 border-textMain text-textMain font-semibold rounded-lg hover:bg-textMain hover:text-white transition-colors">
+                        Explore All Classes →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="students" class="w-full py-20 bg-background overflow-hidden">
+            <div class="max-w-6xl mx-auto px-6 mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-textMain">
+                    Our Happy Students
+                </h2>
+            </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                
-                <a href="puranpoli.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763789151/1763789070889_p7a7cm.png" alt="Puran Poli" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+            <div class="relative w-full flex overflow-hidden">
+                <div class="flex gap-6 animate-marquee hover:pause whitespace-nowrap pl-6">
+                    
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                         <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763807741/Picsart_25-11-22_16-04-17-076_gh85ye.png" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Puran Poli</h3>
-                </a>
-
-                <a href="modak.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763800300/Picsart_25-11-22_14-00-40-369_eeafar.jpg" alt="MODAK" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+2" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">MODAK</h3>
-                </a>
-
-                <a href="basundi.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763791878/Picsart_25-11-22_11-40-12-240_zuqkwf.png" alt="Exotic Desserts" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/6A5A5A/FFFFFF?text=Happy+Student+3" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Basundi</h3>
-                </a>
-
-                <a href="desi-chinese.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763802936/ChatGPT_Image_Nov_22_2025_02_42_21_PM_zhre7n.png" alt="Punjabi Sabzis" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/E2725B/FFFFFF?text=Happy+Student+4" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Desi Chinese</h3>
-                </a>
-
-                <a href="mocktails.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763807741/Picsart_25-11-22_16-04-17-076_gh85ye.png" alt="South Indian" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+5" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">MOCKTAILS</h3>
-                </a>
 
-                <a href="pastas.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763808892/ChatGPT_Image_Nov_22_2025_04_23_55_PM_saolcf.png" alt="Italian Feast" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                         <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763807741/Picsart_25-11-22_16-04-17-076_gh85ye.png" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">PASTA'S</h3>
-                </a>
-
-                <a href="biryani.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763810989/Picsart_25-11-22_16-50-02-991_imtcyo.jpg" alt="Mexican Fiesta" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+2" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">BIRYANI</h3>
-                </a>
-
-                <a href="south.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763810992/Picsart_25-11-22_16-56-57-389_w6cjpr.png" alt="Summer Mocktails" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/6A5A5A/FFFFFF?text=Happy+Student+3" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">SOUTH INDIAN FOOD</h3>
-                </a>
-
-                <a href="salads.html" class="group block">
-                    <div class="overflow-hidden rounded-lg shadow-lg mb-4">
-                        <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763812630/Picsart_25-11-22_17-25-28-375_timdio.jpg" alt="Healthy Salads" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/E2725B/FFFFFF?text=Happy+Student+4" class="w-full h-full object-cover" alt="Student">
                     </div>
-                    <h3 class="text-xl font-bold text-center text-textMain group-hover:text-primary transition-colors">Healthy Salads</h3>
-                </a>
-
-            </div>
-
-            <div class="flex justify-center">
-                <a href="all-classes.html" class="inline-block px-8 py-4 border-2 border-textMain text-textMain font-semibold rounded-lg hover:bg-textMain hover:text-white transition-colors">
-                    Explore All Classes →
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="students" class="w-full py-20 bg-background overflow-hidden">
-        <div class="max-w-6xl mx-auto px-6 mb-12">
-            <h2 class="text-3xl md:text-4xl font-serif font-bold text-center text-textMain">
-                Our Happy Students
-            </h2>
-        </div>
-        
-        <div class="relative w-full flex overflow-hidden">
-            <div class="flex gap-6 animate-marquee hover:pause whitespace-nowrap pl-6">
-                
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                     <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763807741/Picsart_25-11-22_16-04-17-076_gh85ye.png" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+2" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/6A5A5A/FFFFFF?text=Happy+Student+3" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/E2725B/FFFFFF?text=Happy+Student+4" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+5" class="w-full h-full object-cover" alt="Student">
-                </div>
-
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                     <img src="https://res.cloudinary.com/dfppcg1wd/image/upload/v1763807741/Picsart_25-11-22_16-04-17-076_gh85ye.png" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+2" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/6A5A5A/FFFFFF?text=Happy+Student+3" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/E2725B/FFFFFF?text=Happy+Student+4" class="w-full h-full object-cover" alt="Student">
-                </div>
-                <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
-                    <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+5" class="w-full h-full object-cover" alt="Student">
+                    <div class="min-w-[300px] md:min-w-[400px] h-[250px] rounded-xl overflow-hidden shadow-lg relative">
+                        <img src="https://placehold.co/400x250/3F2C2C/FFFFFF?text=Happy+Student+5" class="w-full h-full object-cover" alt="Student">
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="about" class="w-full py-20 px-6 bg-accent">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                
-                <div class="relative">
-                    <div class="rounded-2xl shadow-2xl overflow-hidden bg-textMuted transform rotate-1 hover:rotate-0 transition-transform duration-500">
-                        <img src="https://placehold.co/600x700/E2725B/FFFFFF?text" alt="Harshu" class="w-full h-auto">
+        <section id="about" class="w-full py-20 px-6 bg-accent">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    
+                    <div class="relative">
+                        <div class="rounded-2xl shadow-2xl overflow-hidden bg-textMuted transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                            <img src="https://placehold.co/600x700/E2725B/FFFFFF?text" alt="Harshu" class="w-full h-auto">
+                        </div>
                     </div>
-                </div>
 
-                <div class="text-center md:text-left">
-                    <h2 class="text-4xl md:text-6xl font-serif font-bold text-textMain mb-6">
-                        Meet Harshu
-                    </h2>
-                    <p class="text-lg text-textMuted leading-relaxed mb-8">
-                        Cooking has always been my language of love. For over a decade, I’ve been experimenting with spices, perfecting doughs, and turning simple ingredients into memorable feasts.
-                    </p>
-                    <p class="text-lg text-textMuted leading-relaxed mb-8">
-                        My goal with <strong>Harshu's Cooking Classes</strong> is simple: to give you the confidence to cook authentic, delicious meals in your own kitchen. Whether you are a complete beginner or a seasoned home cook, there is always something new to learn and taste here.
-                    </p>
-                    <p class="text-2xl font-serif font-bold text-primary italic">
-                        "Good food warms the heart and feeds the soul."
-                    </p>
-                </div>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl md:text-6xl font-serif font-bold text-textMain mb-6">
+                            Meet Harshu
+                        </h2>
+                        <p class="text-lg text-textMuted leading-relaxed mb-8">
+                            Cooking has always been my language of love. For over a decade, I’ve been experimenting with spices, perfecting doughs, and turning simple ingredients into memorable feasts.
+                        </p>
+                        <p class="text-lg text-textMuted leading-relaxed mb-8">
+                            My goal with <strong>Harshu's Cooking Classes</strong> is simple: to give you the confidence to cook authentic, delicious meals in your own kitchen. Whether you are a complete beginner or a seasoned home cook, there is always something new to learn and taste here.
+                        </p>
+                        <p class="text-2xl font-serif font-bold text-primary italic">
+                            "Good food warms the heart and feeds the soul."
+                        </p>
+                    </div>
 
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="w-full py-20 bg-primary text-accent text-center">
-        <div class="max-w-4xl mx-auto px-6">
-            <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">Ready to Start Your Culinary Journey?</h2>
-            <p class="text-lg md:text-xl mb-10 opacity-90">Book a spot in our next workshop and transform the way you cook forever.</p>
-            <button class="open-modal-btn px-10 py-5 bg-white text-primary font-bold rounded-lg shadow-lg hover:bg-gray-100 transition-colors text-lg">
-                Enquire Now
-            </button>
-        </div>
-    </section>
-
-    <section class="w-full py-16 bg-background border-t border-textMain/10">
-        <div class="max-w-md mx-auto text-center px-6">
-            <h3 class="text-2xl font-serif font-bold text-textMain mb-4">Verify Your Certificate</h3>
-            <p class="text-textMuted mb-6 text-sm">Have you completed a course? Enter your certificate code below to verify its authenticity.</p>
-            
-            <div class="flex gap-2">
-                <input id="certificate-input" type="text" placeholder="Enter Code (e.g. HCCA-12345)" class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                <button id="verify-btn" class="px-6 py-3 bg-textMain text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">
-                    Verify
+        <section class="w-full py-20 bg-primary text-accent text-center">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">Ready to Start Your Culinary Journey?</h2>
+                <p class="text-lg md:text-xl mb-10 opacity-90">Book a spot in our next workshop and transform the way you cook forever.</p>
+                <button class="open-modal-btn px-10 py-5 bg-white text-primary font-bold rounded-lg shadow-lg hover:bg-gray-100 transition-colors text-lg">
+                    Enquire Now
                 </button>
             </div>
-            <p id="verification-result" class="mt-4 text-sm font-medium min-h-[20px]"></p>
-        </div>
-    </section>
+        </section>
 
-    <section class="w-full py-12 bg-accent text-center">
-        <h3 class="text-xl font-serif font-bold text-textMain mb-8">Follow Our Journey</h3>
-        <div class="flex justify-center gap-8">
-            <a href="#" class="text-textMain hover:text-primary transition-colors">
-                <span class="sr-only">Instagram</span>
-                <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468 2.53c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
-            </a>
-            <a href="#" class="text-textMain hover:text-primary transition-colors">
-                <span class="sr-only">Facebook</span>
-                <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
-            </a>
-            <a href="#" class="text-textMain hover:text-primary transition-colors">
-                 <span class="sr-only">Twitter</span>
-                 <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
-            </a>
-        </div>
-    </section>
+        <section class="w-full py-16 bg-background border-t border-textMain/10">
+            <div class="max-w-md mx-auto text-center px-6">
+                <h3 class="text-2xl font-serif font-bold text-textMain mb-4">Verify Your Certificate</h3>
+                <p class="text-textMuted mb-6 text-sm">Have you completed a course? Enter your certificate code below to verify its authenticity.</p>
+                
+                <div class="flex gap-2">
+                    <input id="certificate-input" type="text" placeholder="Enter Code (e.g. HCCA-12345)" class="flex-1 p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                    <button id="verify-btn" class="px-6 py-3 bg-textMain text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">
+                        Verify
+                    </button>
+                </div>
+                <p id="verification-result" class="mt-4 text-sm font-medium min-h-[20px]"></p>
+            </div>
+        </section>
 
-</main>
+        <section class="w-full py-12 bg-accent text-center">
+            <h3 class="text-xl font-serif font-bold text-textMain mb-8">Follow Our Journey</h3>
+            <div class="flex justify-center gap-8">
+                <a href="#" class="text-textMain hover:text-primary transition-colors">
+                    <span class="sr-only">Instagram</span>
+                    <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.468 2.53c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="#" class="text-textMain hover:text-primary transition-colors">
+                    <span class="sr-only">Facebook</span>
+                    <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                </a>
+                <a href="#" class="text-textMain hover:text-primary transition-colors">
+                     <span class="sr-only">Twitter</span>
+                     <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg>
+                </a>
+            </div>
+        </section>
 
-<footer class="bg-textMain text-white py-10 px-6 text-center border-t border-gray-800">
-    <div class="max-w-6xl mx-auto">
-        <p class="font-serif font-bold text-2xl mb-4">Harshu's Cooking Classes</p>
-        <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm text-gray-300">
-            <a href="index.html" class="hover:text-primary transition-colors">Home</a>
-            <a href="#classes" class="hover:text-primary transition-colors">Classes</a>
-            <a href="#students" class="hover:text-primary transition-colors">Our Students</a>
-            <a href="#about" class="hover:text-primary transition-colors">About Harshu</a>
-            <a href="#" class="hover:text-primary transition-colors">Contact</a>
+    </main>
+
+    <footer class="bg-textMain text-white py-10 px-6 text-center border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <p class="font-serif font-bold text-2xl mb-4">Harshu's Cooking Classes</p>
+            <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm text-gray-300">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="#classes" class="hover:text-primary transition-colors">Classes</a>
+                <a href="#students" class="hover:text-primary transition-colors">Our Students</a>
+                <a href="#about" class="hover:text-primary transition-colors">About Harshu</a>
+                <a href="#" class="hover:text-primary transition-colors">Contact</a>
+            </div>
+            <div class="border-t border-gray-700 pt-6">
+                <p class="text-xs text-gray-500">&copy; 2025 Harshu's Cooking Classes. All rights reserved.</p>
+            </div>
         </div>
-        <div class="border-t border-gray-700 pt-6">
-            <p class="text-xs text-gray-500">&copy; 2025 Harshu's Cooking Classes. All rights reserved.</p>
-        </div>
-    </div>
-</footer>
-    <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-textMain">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-    </button>
-    
-    <div id="form-wrapper">
-        <h2 class="text-2xl font-serif font-bold text-textMain mb-2">Start Cooking!</h2>
-        <p class="text-textMuted text-sm mb-6">Fill out the form below and Harshu will get back to you shortly.</p>
+    </footer>
+
+
+   <!-- Enquire Now Modal -->
+  <div id="enquire-modal" class="fixed inset-0 bg-black/50 z-[60] hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+    <div id="modal-content-container" class="bg-white p-8 rounded-xl max-w-md w-full mx-4 relative shadow-2xl transform scale-95 transition-transform duration-300">
         
-        <form id="enquire-form" class="space-y-4">
-            <input type="hidden" name="access_key" value="fcb4f6b4-5518-40d5-85af-0e9713358005">
-            <input type="hidden" name="subject" value="New Class Enquiry from Harshu's Website">
+        <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-textMain">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        
+        <div id="form-wrapper">
+            <h2 class="text-2xl font-serif font-bold text-textMain mb-2">Start Cooking!</h2>
+            <p class="text-textMuted text-sm mb-6">Fill out the form below and Harshu will get back to you shortly.</p>
             
-            <div>
-                <label class="block text-sm font-bold text-textMain mb-1">Full Name</label>
-                <input type="text" name="Name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="" required>
-            </div>
-            <div>
-                <label class="block text-sm font-bold text-textMain mb-1">Email Address</label>
-                <input type="email" name="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="" required>
-            </div>
-            <div>
-                <label class="block text-sm font-bold text-textMain mb-1">Phone Number</label>
-                <input type="tel" name="Phone" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="">
-            </div>
-            <div>
-                <label class="block text-sm font-bold text-textMain mb-1">Message / Class Interest</label>
-                <textarea rows="3" name="Message" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder=""></textarea>
-            </div>
-            <button id="submit-btn" type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">
-                Send Enquiry
-            </button>
-            <p id="form-status" class="text-center text-sm mt-3"></p>
-        </form>
+            <form id="enquire-form" class="space-y-4">
+                <input type="hidden" name="access_key" value="fcb4f6b4-5518-40d5-85af-0e9713358005">
+                <input type="hidden" name="subject" value="New Class Enquiry from Harshu's Website">
+                
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Full Name</label>
+                    <input type="text" name="Name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Email Address</label>
+                    <input type="email" name="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Phone Number</label>
+                    <input type="tel" name="Phone" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Message / Class Interest</label>
+                    <textarea rows="3" name="Message" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder=""></textarea>
+                </div>
+                <button id="submit-btn" type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">
+                    Send Enquiry
+                </button>
+                <p id="form-status" class="text-center text-sm mt-3"></p>
+            </form>
+        </div>
     </div>
 </div>
-<script src="script.js"></script>
+    
+    <script src="script.js"></script>
 
-Close
+</body>
+</html>
