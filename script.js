@@ -12,9 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const formStatus = document.getElementById('form-status');
     const submitBtn = document.getElementById('submit-btn');
     const formWrapper = document.getElementById('form-wrapper');
-
-    // ==========================================
-    // 2. Welcome Pop-up Logic (First-Time Visitors)
+// ==========================================
+    // 2. Welcome Pop-up Logic (Every Reload)
     // ==========================================
     const welcomePopup = document.getElementById('welcome-popup');
     const closeWelcomeBtn = document.getElementById('close-welcome-btn');
@@ -22,17 +21,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Safety check: Only run this if the popup exists on the current HTML page
     if (welcomePopup && popupContent) {
-        const hasVisited = localStorage.getItem('harshus_first_visit');
-
-        if (!hasVisited) {
-            welcomePopup.classList.remove('hidden');
-            setTimeout(() => {
-                welcomePopup.classList.remove('opacity-0');
-                popupContent.classList.remove('scale-95');
-                popupContent.classList.add('scale-100');
-            }, 100);
-            localStorage.setItem('harshus_first_visit', 'true');
-        }
+        
+        // Show immediately on every page load (no memory check)
+        welcomePopup.classList.remove('hidden');
+        setTimeout(() => {
+            welcomePopup.classList.remove('opacity-0');
+            popupContent.classList.remove('scale-95');
+            popupContent.classList.add('scale-100');
+        }, 100);
 
         if (closeWelcomeBtn) {
             closeWelcomeBtn.addEventListener('click', () => {
