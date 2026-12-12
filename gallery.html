@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery - Harshu's Cooking Classes</title>
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Exact Theme Palette matching index.html -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#FDF8F3', // Cream
+                        primary: '#E2725B',    // Terracotta
+                        textMain: '#3F2C2C',   // Deep Brown
+                        textMuted: '#6A5A5A',  // Muted Brown
+                        accent: '#FFFFFF',     // White
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* Smooth hero entrance */
+            .animate-fade-in {
+                animation: fadeIn 0.8s ease-out forwards;
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            @keyframes fadeIn {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Scroll reveal animation for photo cards */
+            .gallery-card {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+                transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                            transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                            box-shadow 0.3s ease;
+            }
+            .gallery-card.is-visible {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            /* Prevent cards splitting across CSS masonry columns */
+            .masonry-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            /* Warm loading shimmer before images finish decoding */
+            .img-shimmer {
+                background: linear-gradient(90deg, #F5ECE3 25%, #FDF8F3 50%, #F5ECE3 75%);
+                background-size: 200% 100%;
+                animation: shimmer 1.6s infinite;
+            }
+
+            @keyframes shimmer {
+                0% { background-position: 200% 0; }
+                100% { background-position: -200% 0; }
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-textMain font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Header: Exact match to index.html -->
+    <header class="relative w-full py-8 px-4 flex items-center justify-center bg-background z-50">
+        <a href="index.html" class="text-3xl md:text-4xl font-serif font-bold text-textMain whitespace-nowrap hover:text-primary transition-colors">
+            Harshu's Cooking Classes
+        </a>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- Hero Section -->
+        <section class="w-full pt-2 pb-12 px-4 sm:px-6 text-center bg-background animate-fade-in">
+            <div class="max-w-4xl mx-auto">
+                <a href="index.html#gallery" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-textMain/10 shadow-sm text-sm font-semibold text-textMain hover:border-primary hover:text-primary transition-all mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    <span>Back to Home</span>
+                </a>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-serif font-bold text-textMain mb-4 leading-tight">
+                    Our Kitchen <span class="text-primary">Gallery</span>
+                </h1>
+                <p class="text-base sm:text-lg text-textMuted max-w-2xl mx-auto leading-relaxed">
+                    Moments from our hands-on workshops, authentic homemade dishes, fresh bakes, and proud students in action.
+                </p>
+            </div>
+        </section>
+
+        <!-- Sleek Sticky Control Bar -->
+        <section class="w-full sticky top-0 z-30 bg-background/95 backdrop-blur-md border-y border-textMain/10 py-3.5 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <!-- Left: Photo Counter Pill -->
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+                    <span id="photo-counter" class="text-sm font-semibold text-textMain">
+                        Loading photos...
+                    </span>
+                </div>
+
+                <!-- Right: View Style Switcher (Masonry / Uniform Grid) -->
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-medium text-textMuted hidden sm:inline">Layout:</span>
+                    <div class="inline-flex bg-white rounded-xl p-1 border border-textMain/10 shadow-sm" role="group" aria-label="Gallery layout">
+                        <button id="layout-masonry-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white transition-all" title="Masonry Layout">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 13a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1v-6z" />
+                            </svg>
+                            <span>Masonry</span>
+                        </button>
+                        <button id="layout-grid-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-textMuted hover:text-primary transition-all" title="Square Grid Layout">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                            </svg>
+                            <span>Grid</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Photo Grid / Masonry Showcase -->
+        <section class="w-full py-12 sm:py-16 px-4 sm:px-6 bg-accent">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- Gallery Cards injected here -->
+                <div id="gallery-container" class="columns-2 sm:columns-3 lg:columns-4 gap-4 sm:gap-5 space-y-4 sm:space-y-5">
+                </div>
+
+                <!-- Load More & Progress Bar -->
+                <div id="load-more-wrapper" class="mt-14 flex flex-col items-center justify-center gap-4">
+                    <div class="w-full max-w-xs bg-background rounded-full h-2 overflow-hidden border border-textMain/10">
+                        <div id="load-progress-bar" class="bg-primary h-full rounded-full transition-all duration-500" style="width: 24%;"></div>
+                    </div>
+                    <p id="load-progress-text" class="text-xs sm:text-sm text-textMuted font-medium"></p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+                        <button id="load-more-btn" type="button" class="px-8 py-3.5 bg-primary text-white font-semibold rounded-xl shadow-md hover:bg-opacity-90 transition-all transform hover:-translate-y-0.5">
+                            Load More Photos
+                        </button>
+                        <button id="show-all-btn" type="button" class="px-6 py-3.5 border-2 border-textMain text-textMain font-semibold rounded-xl hover:bg-textMain hover:text-white transition-colors">
+                            Show All
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA Banner matching index.html -->
+        <section class="w-full py-16 sm:py-20 bg-primary text-accent text-center px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-5">Ready to Cook Something Delicious?</h2>
+                <p class="text-base sm:text-lg md:text-xl mb-9 opacity-90 max-w-2xl mx-auto">
+                    Book a spot in our next 100% hands-on workshop and master authentic recipes with printed notes and personal guidance.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button type="button" class="open-modal-btn px-9 py-4 bg-white text-primary font-bold rounded-xl shadow-lg hover:bg-gray-100 transition-colors text-lg">
+                        Enquire Now
+                    </button>
+                    <a href="index.html#classes" class="px-8 py-4 border-2 border-white text-white font-semibold rounded-xl hover:bg-white hover:text-primary transition-colors">
+                        Explore Classes
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer matching index.html -->
+    <footer class="bg-textMain text-white py-10 px-6 text-center border-t border-gray-800">
+        <div class="max-w-6xl mx-auto">
+            <p class="font-serif font-bold text-2xl mb-4">Harshu's Cooking Classes</p>
+            <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm text-gray-300">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="index.html#classes" class="hover:text-primary transition-colors">Classes</a>
+                <a href="gallery.html" class="text-primary font-semibold">Gallery</a>
+                <a href="index.html#students" class="hover:text-primary transition-colors">Our Students</a>
+                <a href="index.html#about" class="hover:text-primary transition-colors">About Harshu</a>
+            </div>
+            <div class="border-t border-gray-700 pt-6">
+                <p class="text-xs text-gray-400">&copy; 2026 Harshu's Cooking Classes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back-to-Top Button -->
+    <button id="back-to-top" type="button" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 p-3.5 rounded-full bg-textMain text-white shadow-xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:bg-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
+
+    <!-- Full-Screen Lightbox Viewer (Keyboard + Mobile Touch Swipe) -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 opacity-0 transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+        <!-- Top Bar -->
+        <div class="w-full max-w-6xl flex items-center justify-between text-white py-2 px-1">
+            <span id="lightbox-counter" class="text-sm font-semibold bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full">
+                1 / 100
+            </span>
+            <button id="lightbox-close" type="button" aria-label="Close photo viewer" class="p-2.5 rounded-full bg-white/10 hover:bg-primary text-white transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Center Stage -->
+        <div id="lightbox-stage" class="relative w-full max-w-6xl flex-grow flex items-center justify-center my-2 select-none">
+            <!-- Prev Arrow -->
+            <button id="lightbox-prev" type="button" aria-label="Previous photo" class="absolute left-1 sm:left-3 z-20 p-3 sm:p-4 rounded-full bg-black/50 hover:bg-primary text-white border border-white/15 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+            </button>
+
+            <!-- Active Full Photo -->
+            <div class="max-h-[78vh] max-w-[92vw] sm:max-w-[82vw] flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Gallery Photo" class="max-h-[76vh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl transition-opacity duration-200">
+            </div>
+
+            <!-- Next Arrow -->
+            <button id="lightbox-next" type="button" aria-label="Next photo" class="absolute right-1 sm:right-3 z-20 p-3 sm:p-4 rounded-full bg-black/50 hover:bg-primary text-white border border-white/15 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Bottom Hint -->
+        <p class="text-white/55 text-xs pb-1">
+            Swipe left or right &bull; Use arrow keys &bull; Press Esc to close
+        </p>
+    </div>
+
+    <!-- Enquire Now Modal (Exact Web3Forms integration from index.html) -->
+    <div id="enquire-modal" class="fixed inset-0 bg-black/60 z-[90] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 p-4">
+        <div id="modal-content-container" class="bg-white p-7 sm:p-8 rounded-2xl max-w-md w-full relative shadow-2xl transform scale-95 transition-transform duration-300">
+            <button id="close-modal-btn" type="button" aria-label="Close enquiry modal" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-textMain rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <h2 class="text-2xl font-serif font-bold text-textMain mb-2">Start Cooking!</h2>
+            <p class="text-textMuted text-sm mb-6">Fill out the form below and Harshu will get back to you shortly.</p>
+
+            <form id="enquire-form" class="space-y-4">
+                <input type="hidden" name="access_key" value="fcb4f6b4-5518-40d5-85af-0e9713358005">
+                <input type="hidden" name="subject" value="New Class Enquiry from Harshu's Gallery Page">
+
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Full Name</label>
+                    <input type="text" name="Name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Email Address</label>
+                    <input type="email" name="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Phone Number</label>
+                    <input type="tel" name="Phone" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-textMain mb-1">Message / Class Interest</label>
+                    <textarea rows="3" name="Message" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                </div>
+                <button id="submit-btn" type="submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-opacity-90 transition-colors">
+                    Send Enquiry
+                </button>
+                <p id="form-status" class="text-center text-sm mt-3 min-h-[20px]"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           LOCAL GALLERY CONFIGURATION (ZERO CDN REQUIRED)
+           ---------------------------------------------------------------------
+           Drop your photos directly into:  images/gallery/
+           Named: 1.jpg, 2.jpg, 3.jpg ... up to 100.jpg (or .jpeg / .png / .webp)
+           If you have more than 100 photos later, just raise MAX_IMAGES below!
+        ===================================================================== */
+        const GALLERY_CONFIG = {
+            FOLDER_PATH: 'images/gallery/',
+            MAX_IMAGES: 100,
+            BATCH_SIZE: 24,
+            EXTENSIONS: ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG']
+        };
+
+        // Preview-only varied aspect ratios (used ONLY if no local photos exist yet)
+        const PLACEHOLDER_SIZES = ['600x760', '600x480', '600x600', '600x820', '600x520', '600x700'];
+        const PLACEHOLDER_COLORS = ['E2725B', '8B5E3C', '3F2C2C', '6B8E23'];
+
+        // Build master list of photo entries
+        const photos = Array.from({ length: GALLERY_CONFIG.MAX_IMAGES }, (_, idx) => {
+            const num = idx + 1;
+            const dims = PLACEHOLDER_SIZES[idx % PLACEHOLDER_SIZES.length];
+            const color = PLACEHOLDER_COLORS[idx % PLACEHOLDER_COLORS.length];
+            return {
+                id: num,
+                basePath: `${GALLERY_CONFIG.FOLDER_PATH}${num}`,
+                resolvedSrc: null,
+                missing: false,
+                fallbackUrl: `https://placehold.co/${dims}/${color}/FDF8F3?text=Kitchen+Photo+${num}`
+            };
+        });
+
+        let layoutMode = 'masonry'; // 'masonry' or 'grid'
+        let visibleCount = GALLERY_CONFIG.BATCH_SIZE;
+        let hasAnyLocalPhoto = false; // Automatically flips true as soon as any real photo loads
+        let activeLightboxList = [];
+        let currentLightboxIdx = 0;
+
+        const galleryContainer = document.getElementById('gallery-container');
+        const photoCounter = document.getElementById('photo-counter');
+        const loadMoreWrapper = document.getElementById('load-more-wrapper');
+        const loadMoreBtn = document.getElementById('load-more-btn');
+        const showAllBtn = document.getElementById('show-all-btn');
+        const loadProgressBar = document.getElementById('load-progress-bar');
+        const loadProgressText = document.getElementById('load-progress-text');
+
+        // Smooth scroll-reveal observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: '60px' });
+
+        function getAvailablePhotos() {
+            return photos.filter(p => !p.missing);
+        }
+
+        function updateCounters() {
+            const available = getAvailablePhotos();
+            const renderedCards = galleryContainer.children.length;
+            const total = available.length;
+            const shown = Math.min(renderedCards, total);
+
+            photoCounter.textContent = `Showing ${shown} of ${total} Photos`;
+            const pct = total > 0 ? Math.round((shown / total) * 100) : 100;
+            loadProgressBar.style.width = `${pct}%`;
+            loadProgressText.textContent = `Viewed ${shown} of ${total} photos`;
+
+            if (visibleCount >= total || shown >= total) {
+                loadMoreWrapper.classList.add('hidden');
+            } else {
+                loadMoreWrapper.classList.remove('hidden');
+                const remaining = total - shown;
+                const nextStep = Math.min(GALLERY_CONFIG.BATCH_SIZE, remaining);
+                loadMoreBtn.textContent = `Load ${nextStep} More Photos`;
+                showAllBtn.textContent = `Show All ${total}`;
+            }
+        }
+
+        function applyLayoutClasses() {
+            if (layoutMode === 'masonry') {
+                galleryContainer.className = 'columns-2 sm:columns-3 lg:columns-4 gap-4 sm:gap-5 space-y-4 sm:space-y-5';
+            } else {
+                galleryContainer.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5';
+            }
+        }
+
+        /**
+         * Creates a sleek gallery photo card with automatic extension fallback.
+         * If local photos exist in images/gallery/, any non-existent photo numbers
+         * are cleanly hidden so you never see broken icons or fake placeholders!
+         */
+        function createCard(photo) {
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.dataset.photoId = String(photo.id);
+            card.className = `gallery-card masonry-item img-shimmer group relative block w-full overflow-hidden rounded-2xl shadow-sm hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary ${layoutMode === 'grid' ? 'aspect-square' : ''}`;
+            card.setAttribute('aria-label', `View kitchen photo ${photo.id}`);
+
+            const img = document.createElement('img');
+            img.alt = `Harshu's Cooking Classes Photo ${photo.id}`;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.className = `w-full ${layoutMode === 'grid' ? 'h-full object-cover' : 'h-auto object-cover'} transform group-hover:scale-105 transition-transform duration-500`;
+
+            let extIndex = 0;
+
+            img.onload = () => {
+                card.classList.remove('img-shimmer');
+                if (!img.src.includes('placehold.co')) {
+                    hasAnyLocalPhoto = true;
+                    photo.resolvedSrc = img.currentSrc || img.src;
+                }
+            };
+
+            img.onerror = () => {
+                extIndex++;
+                if (extIndex < GALLERY_CONFIG.EXTENSIONS.length) {
+                    img.src = `${photo.basePath}${GALLERY_CONFIG.EXTENSIONS[extIndex]}`;
+                } else if (hasAnyLocalPhoto) {
+                    // Real local photos are present, so hide any unused numbers cleanly
+                    photo.missing = true;
+                    card.remove();
+                    updateCounters();
+                } else {
+                    // Preview fallback when running outside local folder
+                    img.onerror = null;
+                    img.src = photo.fallbackUrl;
+                    photo.resolvedSrc = photo.fallbackUrl;
+                    card.classList.remove('img-shimmer');
+                }
+            };
+
+            img.src = photo.resolvedSrc || `${photo.basePath}${GALLERY_CONFIG.EXTENSIONS[0]}`;
+
+            // Subtle hover veil with clean zoom icon
+            const overlay = document.createElement('div');
+            overlay.className = 'absolute inset-0 bg-gradient-to-t from-textMain/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5';
+            overlay.innerHTML = `
+                <span class="text-white/90 text-xs font-semibold tracking-wide">#${photo.id}</span>
+                <span class="p-2 rounded-full bg-white/90 text-textMain shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+                    </svg>
+                </span>
+            `;
+
+            card.appendChild(img);
+            card.appendChild(overlay);
+            card.addEventListener('click', () => openLightboxById(photo.id));
+            revealObserver.observe(card);
+
+            return card;
+        }
+
+        function renderGallery(reset = true) {
+            const available = getAvailablePhotos();
+            const targetLimit = Math.min(visibleCount, available.length);
+
+            if (reset) {
+                galleryContainer.innerHTML = '';
+                applyLayoutClasses();
+            }
+
+            const alreadyRendered = galleryContainer.children.length;
+            const fragment = document.createDocumentFragment();
+
+            for (let i = alreadyRendered; i < targetLimit; i++) {
+                fragment.appendChild(createCard(available[i]));
+            }
+
+            galleryContainer.appendChild(fragment);
+            updateCounters();
+        }
+
+        /* =====================================================================
+           LAYOUT TOGGLE & PROGRESSIVE LOADING
+        ===================================================================== */
+        const masonryBtn = document.getElementById('layout-masonry-btn');
+        const gridBtn = document.getElementById('layout-grid-btn');
+
+        masonryBtn.addEventListener('click', () => {
+            if (layoutMode === 'masonry') return;
+            layoutMode = 'masonry';
+            masonryBtn.classList.add('bg-primary', 'text-white');
+            masonryBtn.classList.remove('text-textMuted');
+            gridBtn.classList.remove('bg-primary', 'text-white');
+            gridBtn.classList.add('text-textMuted');
+            renderGallery(true);
+        });
+
+        gridBtn.addEventListener('click', () => {
+            if (layoutMode === 'grid') return;
+            layoutMode = 'grid';
+            gridBtn.classList.add('bg-primary', 'text-white');
+            gridBtn.classList.remove('text-textMuted');
+            masonryBtn.classList.remove('bg-primary', 'text-white');
+            masonryBtn.classList.add('text-textMuted');
+            renderGallery(true);
+        });
+
+        loadMoreBtn.addEventListener('click', () => {
+            visibleCount += GALLERY_CONFIG.BATCH_SIZE;
+            renderGallery(false);
+        });
+
+        showAllBtn.addEventListener('click', () => {
+            visibleCount = getAvailablePhotos().length;
+            renderGallery(false);
+        });
+
+        /* =====================================================================
+           LIGHTBOX MODAL (CLICK, KEYBOARD & MOBILE SWIPE)
+        ===================================================================== */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxStage = document.getElementById('lightbox-stage');
+
+        function displayLightboxImage() {
+            if (!activeLightboxList.length) return;
+            const photo = activeLightboxList[currentLightboxIdx];
+
+            lightboxImg.style.opacity = '0.35';
+            let extIdx = 0;
+
+            lightboxImg.onload = () => {
+                lightboxImg.style.opacity = '1';
+            };
+
+            lightboxImg.onerror = () => {
+                extIdx++;
+                if (extIdx < GALLERY_CONFIG.EXTENSIONS.length) {
+                    lightboxImg.src = `${photo.basePath}${GALLERY_CONFIG.EXTENSIONS[extIdx]}`;
+                } else {
+                    lightboxImg.onerror = null;
+                    lightboxImg.src = photo.fallbackUrl;
+                    lightboxImg.style.opacity = '1';
+                }
+            };
+
+            lightboxImg.src = photo.resolvedSrc || `${photo.basePath}${GALLERY_CONFIG.EXTENSIONS[0]}`;
+            lightboxImg.alt = `Harshu's Cooking Classes Photo ${photo.id}`;
+            lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${activeLightboxList.length}`;
+        }
+
+        function openLightboxById(photoId) {
+            activeLightboxList = getAvailablePhotos();
+            const foundIdx = activeLightboxList.findIndex(p => p.id === photoId);
+            currentLightboxIdx = foundIdx >= 0 ? foundIdx : 0;
+
+            displayLightboxImage();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => lightbox.classList.remove('opacity-0'));
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            setTimeout(() => lightbox.classList.add('hidden'), 280);
+        }
+
+        function nextLightboxPhoto() {
+            if (!activeLightboxList.length) return;
+            currentLightboxIdx = (currentLightboxIdx + 1) % activeLightboxList.length;
+            displayLightboxImage();
+        }
+
+        function prevLightboxPhoto() {
+            if (!activeLightboxList.length) return;
+            currentLightboxIdx = (currentLightboxIdx - 1 + activeLightboxList.length) % activeLightboxList.length;
+            displayLightboxImage();
+        }
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', nextLightboxPhoto);
+        document.getElementById('lightbox-prev').addEventListener('click', prevLightboxPhoto);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox || e.target === lightboxStage) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') nextLightboxPhoto();
+            if (e.key === 'ArrowLeft') prevLightboxPhoto();
+        });
+
+        // Mobile swipe gestures inside Lightbox
+        let touchStartX = 0;
+        lightboxStage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxStage.addEventListener('touchend', (e) => {
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diffX) > 45) {
+                if (diffX < 0) nextLightboxPhoto();
+                else prevLightboxPhoto();
+            }
+        }, { passive: true });
+
+        /* =====================================================================
+           BACK-TO-TOP & ENQUIRE MODAL
+        ===================================================================== */
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            }
+        }, { passive: true });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Enquire Modal
+        const enquireModal = document.getElementById('enquire-modal');
+        const modalContent = document.getElementById('modal-content-container');
+        const enquireForm = document.getElementById('enquire-form');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        function openEnquireModal() {
+            enquireModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                enquireModal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            });
+        }
+
+        function closeEnquireModal() {
+            enquireModal.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+            setTimeout(() => enquireModal.classList.add('hidden'), 280);
+        }
+
+        document.querySelectorAll('.open-modal-btn').forEach(btn => {
+            btn.addEventListener('click', openEnquireModal);
+        });
+        document.getElementById('close-modal-btn').addEventListener('click', closeEnquireModal);
+        enquireModal.addEventListener('click', (e) => {
+            if (e.target === enquireModal) closeEnquireModal();
+        });
+
+        // Web3Forms submission
+        enquireForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            formStatus.textContent = '';
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: new FormData(enquireForm)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    formStatus.className = 'text-center text-sm mt-3 text-green-700 font-semibold';
+                    formStatus.textContent = 'Thank you! Your enquiry has been sent to Harshu.';
+                    enquireForm.reset();
+                } else {
+                    throw new Error(result.message || 'Submission failed');
+                }
+            } catch (error) {
+                formStatus.className = 'text-center text-sm mt-3 text-red-600 font-semibold';
+                formStatus.textContent = 'Something went wrong. Please try again.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Enquiry';
+            }
+        });
+
+        // Initial gallery render
+        renderGallery(true);
+
+        // Auto-open lightbox if linked via index.html preview tile (e.g. gallery.html?photo=3)
+        const photoParam = parseInt(new URLSearchParams(window.location.search).get('photo'), 10);
+        if (!Number.isNaN(photoParam) && photoParam >= 1 && photoParam <= GALLERY_CONFIG.MAX_IMAGES) {
+            if (photoParam > visibleCount) {
+                visibleCount = photoParam;
+                renderGallery(false);
+            }
+            openLightboxById(photoParam);
+        }
+    </script>
+</body>
+</html>
